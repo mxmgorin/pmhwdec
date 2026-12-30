@@ -352,6 +352,7 @@ static void geometry(const H264Sps *sps, int reorder, int dec_buf, Geom *g, int 
 int h264_nal(SL *s, const uint8_t *nal, int len, int64_t pts)
 {
     H264State *h = s->codec_state;
+    if (len < 1) return PMHWDEC_OK;
     int t = nal[0] & 0x1f;
     if (t != 1 && t != 5 && t != 7 && t != 8) return PMHWDEC_OK;
     int n = sl_unescape(s, nal, len);
